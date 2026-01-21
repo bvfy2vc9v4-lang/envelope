@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Envelope</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+
+    <div class="letter" id="letter">
+      <div class="paper" id="paper">
+        <div class="paper-front">
+          <p>To - My Love 💕</p>
+        </div>
+        <div class="paper-back">
+          <div class="back-scroll">
+            <p>Lowk just wanna use this as an excuse to tell you how much I love you and how grateful I am for you , you’re definitely the best thing that has happened to me and I’m so so grateful for you cutie , genuinely such a blessing to have you as my girl and as my best friend . I know I can always rely on you and I’m so grateful for that and I love you so so much baby , this obviously first valentines together and im looking forward to spending the rest of them with you , forever w you and I know I still gotta ask the question</p>
+          </div>
+        </div>
+        <div class="paper-inside">
+          <p>Will you pleaseesee be my Valentines baby 💗</p>
+        </div>
+      </div>
+    </div>
+
+    <button class="seal" id="seal" onclick="openEnvelope(event)">💖</button>
+  </div>
+</div>
+
+<script>
+  const envelope = document.getElementById('envelope');
+  const seal = document.getElementById('seal');
+  const letter = document.getElementById('letter');
+  const paper = document.getElementById('paper');
+  let isOpen = false;
+  let paperUnfolded = false;
+  let paperFlipped = false;
+
+  function openEnvelope(e) {
+    e.stopPropagation();
+    
+    if (isOpen) return;
+    
+    isOpen = true;
+    envelope.classList.add('open');
+    
+    // Create sparkle effects
+    createSparkles();
+    
+    // Add delay before allowing to close
+    setTimeout(() => {
+      isOpen = false;
+    }, 1000);
+  }
+
+  function handlePaperClick(e) {
+    e.stopPropagation();
+    
+    if (!paperUnfolded) {
+      // First click - unfold the paper
+      paperUnfolded = true;
+      paper.classList.add('unfolded');
+      createSparkles();
+    } else if (!paperFlipped) {
+      // Second click - flip to show the final message
+      paperFlipped = true;
+      paper.classList.add('flipped');
+      createSparkles();
+    }
+  }
+
+  function createSparkles() {
+    const hearts = ['❤️', '💗', '💕', '💖', '💝'];
+    const container = document.querySelector('.container');
+    
+    for (let i = 0; i < 20; i++) {
+      setTimeout(() => {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        
+        const emoji = hearts[Math.floor(Math.random() * hearts.length)];
+        const span = document.createElement('span');
+        span.textContent = emoji;
+        
+        // Calculate angle for circular spread (0-360 degrees)
+        const angle = (i / 20) * Math.PI * 2;
+        const distance = 200;
+        const x = Math.cos(angle) * distance;
+        const y = Math.sin(angle) * distance;
+        
+        span.style.setProperty('--tx', x + 'px');
+        span.style.setProperty('--ty', y + 'px');
+        
+        // Position at the seal location
+        sparkle.style.left = 'calc(50% - 20px)';
+        sparkle.style.top = 'calc(50% - 100px)';
+        
+        sparkle.appendChild(span);
+        container.appendChild(sparkle);
+        
+        // Remove after animation
+        setTimeout(() => sparkle.remove(), 2000);
+      }, i * 30);
+    }
+  }
+
+  // Allow clicking seal to open
+  seal.addEventListener('mouseenter', function() {
+    if (!isOpen) {
+      seal.style.cursor = 'pointer';
+    }
+  });
+
+  // Add click listener to paper for unfolding and flipping
+  if (paper) {
+    paper.addEventListener('click', handlePaperClick);
+  }
+
+  // Reset on page load
+  window.addEventListener('load', function() {
+    envelope.classList.remove('open');
+    isOpen = false;
+    paperUnfolded = false;
+    paperFlipped = false;
+    if (paper) {
+      paper.classList.remove('unfolded');
+      paper.classList.remove('flipped');
+    }
+  });
+</script>
+
+</body>
+</html>
